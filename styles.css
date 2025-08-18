@@ -114,7 +114,7 @@ p, .contact-item {
   /* background: linear-gradient(to right, #e0e0e0, #9e9e9e); */
 
   /* Add this */
-  background-image: url('images/grey.jpg'); /* <-- your image path */
+  background-image: url('wedding1/grey.jpg'); /* <-- your image path */
   background-size: cover;        /* Makes the image fill the container */
   background-position: center;   /* Centers the image */
   background-repeat: no-repeat;  /* Prevents tiling */
