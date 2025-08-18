@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>GDM Photographies</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <span>GDM Photographies</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home" data-i18n="home">Home</a></li>
+        <li><a href="#about" data-i18n="about">About</a></li>
+        <li><a href="#gallery" data-i18n="gallery">Gallery</a></li>
+        <li><a href="#work" data-i18n="workTitle">Work With Us</a></li>
+        <li><a href="#contact" data-i18n="contact">Contact</a></li>
+      </ul>
+      <div class="lang-switch">
+        <button data-lang="bs">BS</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Sections -->
+  <section id="home" class="section home">
+    <h1 data-i18n="welcome"></h1>
+    <p data-i18n="homeParagraph"></p>
+  </section>
+
+  <section id="about" class="section about">
+    <h2 data-i18n="aboutTitle"></h2>
+    <p data-i18n="aboutText"></p>
+    <p data-i18n="aboutText2"></p>
+    <p data-i18n="aboutText3"></p>
+  </section>
+
+  <section id="gallery" class="section gallery">
+    <h2 data-i18n="galleryTitle">Gallery</h2>
+    <div class="gallery-grid">
+      <img src="compressedImages/pic1.jpg" data-full="images/pic1.jpg" alt="Wedding photo" loading="lazy">
+      <img src="compressedImages/pic2.jpg" data-full="images/pic2.jpg" alt="Graduation photo" loading="lazy">
+      <img src="compressedImages/pic3.jpg" data-full="images/pic3.jpg" alt="Event photo" loading="lazy">
+      <img src="compressedImages/pic4.jpg" data-full="images/pic4.jpg" alt="Portrait photo" loading="lazy">
+      <img src="compressedImages/pic5.jpg" data-full="images/pic5.jpg" alt="Nature photo" loading="lazy">
+      <img src="compressedImages/pic6.jpg" data-full="images/pic6.jpg" alt="Family photo" loading="lazy">
+    </div>
+  </section>
+  <!-- Work With Us Section -->
+<section id="work" class="section work">
+  <div class="work-container">
+    <!-- Left side: info text -->
+    <div class="work-info">
+      <h2 data-i18n="workTitle">Work With Us</h2>
+      <p data-i18n="workText1">We are always looking for talented individuals...</p>
+      <p data-i18n="workText2">Fill out the form on the right...</p>
+    </div>
+
+    <!-- Right side: contact form -->
+    <div class="work-form">
+      <form id="work-form">
+        <input type="text" name="name" placeholder="Full Name" data-i18n-placeholder="formName" required>
+        <input type="email" name="email" placeholder="Email" data-i18n-placeholder="formEmail" required>
+        <textarea name="message" rows="5" placeholder="Your message..." data-i18n-placeholder="formMessage" required></textarea>
+        <button type="submit" data-i18n="formSend">Send</button>
+        <p id="form-status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+  <!-- Contact section -->
+  <section id="contact" class="section contact">
+    <h2 data-i18n="contactTitle"></h2>
+    <div class="contact-item">
+      <span>📷</span>
+      <p data-i18n="services"></p>
+    </div>
+    <div class="contact-item">
+      <span>📍</span>
+      <p data-i18n="location"></p>
+    </div>
+    <div class="contact-item">
+      <span>📞</span>
+      <p data-i18n="phone"></p>
+    </div>
+    <div class="contact-item">
+      <span>✉️</span>
+      <p data-i18n="email"></p>
+    </div>
+  </section>
+
+  <!-- Image Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-body">
+      <span class="close">&times;</span>
+      <img class="modal-content" id="modal-img">
+      <div class="modal-thumbnails" id="modal-thumbnails"></div>
+      <a class="prev">&#10094;</a>
+      <a class="next">&#10095;</a>
+    </div>
+  </div>
+
+</body>
+
+</html>
