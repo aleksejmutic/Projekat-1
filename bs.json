@@ -21,5 +21,7 @@
   "formName": "Ime i prezime",
   "formEmail": "Email",
   "formMessage": "Vaša poruka...",
-  "formSend": "Pošalji"
+  "formSend": "Pošalji",
+  "formSuccess": "Email je uspješno poslat!",
+  "formError": "Slanje emaila nije uspjelo. Pokušajte ponovo."
 }

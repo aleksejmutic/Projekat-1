@@ -21,5 +21,7 @@
   "formName": "Full Name",
   "formEmail": "Email",
   "formMessage": "Your message...",
-  "formSend": "Send"
+  "formSend": "Send",
+  "formSuccess": "Email sent successfully!",
+  "formError": "Failed to send email. Please try again."
 }

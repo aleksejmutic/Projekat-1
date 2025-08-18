@@ -198,4 +198,66 @@ navLinks.forEach(link => {
   });
 });
 
+// =========================
+// EmailJS Contact Form
+// =========================
+
+// Make sure to include EmailJS SDK in your HTML <head> or via npm
+// <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+// <script>emailjs.init("YOUR_PUBLIC_KEY");</script>
+
+emailjs.init("n-xnvCw3Y1iz-jCbd"); // replace with your EmailJS public key
+
+const workForm = document.getElementById("work-form");
+const formStatus = document.getElementById("form-status");
+
+let formMessageTimeout; // to keep track of the timeout
+
+workForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  // Add a hidden "time" input if it doesn't exist
+  let timeInput = workForm.querySelector('input[name="time"]');
+  if (!timeInput) {
+    timeInput = document.createElement("input");
+    timeInput.type = "hidden";
+    timeInput.name = "time";
+    workForm.appendChild(timeInput);
+  }
+  timeInput.value = new Date().toLocaleString();
+
+  // Send the form
+  emailjs.sendForm("service_ghxfm3g", "template_5i1dqpt", workForm)
+    .then(() => {
+      const msg = translations["formSuccess"] || "Email sent successfully!";
+      formStatus.textContent = msg;
+      formStatus.style.color = "white";
+      formStatus.style.fontSize = "1.5rem";
+      formStatus.style.fontWeight = "600";
+      workForm.reset();
+
+      // Clear any previous timeout and hide message after 5s
+      clearTimeout(formMessageTimeout);
+      formMessageTimeout = setTimeout(() => {
+        formStatus.textContent = "";
+      }, 5000);
+
+    }, (err) => {
+      console.error("EmailJS error:", err);
+      const msg = translations["formError"] || "Failed to send email. Please try again.";
+      formStatus.textContent = msg;
+      formStatus.style.color = "white";
+      formStatus.style.fontSize = "1.5rem";
+      formStatus.style.fontWeight = "600";
+
+      // Clear any previous timeout and hide message after 5s
+      clearTimeout(formMessageTimeout);
+      formMessageTimeout = setTimeout(() => {
+        formStatus.textContent = "";
+      }, 5000);
+    });
+});
+
+
+
 
