@@ -324,6 +324,16 @@ p, .contact-item {
   z-index: 1;
 }
 
+.separator {
+  border: none;               /* remove default border */
+  border-top: 2px solid #ccc; /* thickness & color */
+  width: 100vw;               /* full viewport width */
+  margin: 40px 0;             /* spacing above and below */
+  position: relative;         /* optional for z-index if needed */
+  left: 0;                    /* align to left edge of viewport */
+}
+
+
 /* Modal */
 .modal {
   display: flex;
