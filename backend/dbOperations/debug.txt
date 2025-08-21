@@ -1,0 +1,7 @@
+Array
+(
+    [lang] => en
+    [name] => Aleksej
+    [email] => aleksej@aleksej.com
+    [password] => aleksej
+)

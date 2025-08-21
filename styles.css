@@ -64,6 +64,22 @@ p, .contact-item {
   height: 40px;
 }
 
+.btn-style {
+    background: var(--white);
+    color: var(--dark);
+    font-family: 'Nunito', sans-serif;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-style:hover {
+    background: var(--light);
+    color: var(--dark);
+}
+
+
 .nav-links {
   list-style: none;
   display: flex;
@@ -114,7 +130,7 @@ p, .contact-item {
   /* background: linear-gradient(to right, #e0e0e0, #9e9e9e); */
 
   /* Add this */
-  background-image: url('wedding1/grey.jpg'); /* <-- your image path */
+  background-image: url('images/wedding1/grey.jpg'); /* <-- your image path */
   background-size: cover;        /* Makes the image fill the container */
   background-position: center;   /* Centers the image */
   background-repeat: no-repeat;  /* Prevents tiling */
@@ -139,6 +155,47 @@ p, .contact-item {
   font-size: 24px;
   max-width: 800px;
 }
+
+.home-buttons {
+  display: flex;
+  gap: 80px; /* increase space between buttons */
+  margin-top: 70px; /* push the buttons lower below the paragraph */
+  justify-content: center; 
+  flex-wrap: wrap;
+}
+
+.home-buttons button {
+  width: 220px;       /* make both buttons the same width */
+  height: 70px;       /* make both buttons taller */
+  font-size: 23px;    /* increase text size */
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+
+.login-btn {
+  background-color: var(--dark);
+  color: var(--white);
+}
+
+.login-btn:hover {
+  background-color: var(--light);
+  color: var(--dark);
+}
+
+.register-btn {
+  background-color: var(--white);
+  color: var(--dark);
+}
+
+.register-btn:hover {
+  background-color: var(--light);
+  color: var(--white);
+}
+
 
 
 /* About Section */

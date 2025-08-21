@@ -1,0 +1,13 @@
+[21-Aug-2025 06:58:32 Europe/Berlin] PHP Warning:  file_get_contents(C:\xampp\htdocs\Projekat-1\backend\dbOperations/../en.json): Failed to open stream: No such file or directory in C:\xampp\htdocs\Projekat-1\backend\dbOperations\register.php on line 17
+[21-Aug-2025 06:58:32 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\Projekat-1\backend\DTOs/User.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\Projekat-1\backend\DTOs\UserDTO.php on line 4
+[21-Aug-2025 06:58:32 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\Projekat-1\backend\DTOs/User.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\Projekat-1\backend\DTOs\UserDTO.php:4
+Stack trace:
+#0 C:\xampp\htdocs\Projekat-1\backend\dbOperations\register.php(29): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\Projekat-1\backend\DTOs\UserDTO.php on line 4
+[21-Aug-2025 07:03:12 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\Projekat-1\backend\DTOs/User.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\Projekat-1\backend\DTOs\UserDTO.php on line 4
+[21-Aug-2025 07:03:12 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\Projekat-1\backend\DTOs/User.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\Projekat-1\backend\DTOs\UserDTO.php:4
+Stack trace:
+#0 C:\xampp\htdocs\Projekat-1\backend\dbOperations\register.php(29): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\Projekat-1\backend\DTOs\UserDTO.php on line 4

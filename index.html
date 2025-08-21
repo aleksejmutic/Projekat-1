@@ -7,7 +7,12 @@
   <link rel="stylesheet" href="styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <script defer src="app.js"></script>
-  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function () {
+      emailjs.init("YOUR_PUBLIC_KEY"); // replace with your EmailJS public key
+    })();
+  </script>
 </head>
 
 <body>
@@ -35,6 +40,11 @@
   <section id="home" class="section home">
     <h1 data-i18n="welcome"></h1>
     <p data-i18n="homeParagraph"></p>
+    <div class="home-buttons">
+      <button class="login-btn" data-i18n="login" onclick="window.location.href='login.html'">Log In</button>
+      <button class="register-btn" data-i18n="register" onclick="window.location.href='register.html'"
+        s>Register</button>
+    </div>
   </section>
 
   <section id="about" class="section about">
@@ -47,27 +57,18 @@
   <section id="gallery" class="section gallery">
     <h2 data-i18n="galleryTitle">Gallery</h2>
     <div class="gallery-grid">
-      <img src="compressedWedding1/pic1.jpg" data-full="wedding1/pic1.jpg" alt="Wedding photo" loading="lazy">
-      <img src="compressedWedding1/pic2.jpg" data-full="wedding1/pic2.jpg" alt="Graduation photo" loading="lazy">
-      <img src="compressedWedding1/pic3.jpg" data-full="wedding1/pic3.jpg" alt="Event photo" loading="lazy">
-      <img src="compressedWedding1/pic4.jpg" data-full="wedding1/pic4.jpg" alt="Portrait photo" loading="lazy">
-      <img src="compressedWedding1/pic5.jpg" data-full="wedding1/pic5.jpg" alt="Nature photo" loading="lazy">
-      <img src="compressedWedding1/pic6.jpg" data-full="wedding1/pic6.jpg" alt="Family photo" loading="lazy">
-    </div>
-    <hr class="separator">
-    <div class="gallery-grid">
-      <img src="compressedWedding2/pic1.jpg" data-full="wedding2/pic1.jpg" alt="Wedding photo" loading="lazy">
-      <img src="compressedWedding2/pic2.jpg" data-full="wedding2/pic2.jpg" alt="Graduation photo" loading="lazy">
-      <img src="compressedWedding2/pic3.jpg" data-full="wedding2/pic3.jpg" alt="Event photo" loading="lazy">
-      <img src="compressedWedding2/pic4.jpg" data-full="wedding2/pic4.jpg" alt="Portrait photo" loading="lazy">
-      <img src="compressedWedding2/pic5.jpg" data-full="wedding2/pic5.jpg" alt="Nature photo" loading="lazy">
-      <img src="compressedWedding2/pic6.jpg" data-full="wedding2/pic6.jpg" alt="Family photo" loading="lazy">
-    </div>
-    <hr class="separator">
-    <div class="gallery-grid">
-      <img src="compressedWedding3/pic1.jpg" data-full="wedding3/pic1.jpg" alt="Wedding photo" loading="lazy">
-      <img src="compressedWedding3/pic2.jpg" data-full="wedding3/pic2.jpg" alt="Graduation photo" loading="lazy">
-      <img src="compressedWedding3/pic3.jpg" data-full="wedding3/pic3.jpg" alt="Event photo" loading="lazy">
+      <img src="images/compressedWedding1/pic1.jpg" data-full="images/wedding1/pic1.jpg" alt="Wedding photo"
+        loading="lazy">
+      <img src="images/compressedWedding1/pic2.jpg" data-full="images/wedding1/pic2.jpg" alt="Graduation photo"
+        loading="lazy">
+      <img src="images/compressedWedding1/pic3.jpg" data-full="images/wedding1/pic3.jpg" alt="Event photo"
+        loading="lazy">
+      <img src="images/compressedWedding1/pic4.jpg" data-full="images/wedding1/pic4.jpg" alt="Portrait photo"
+        loading="lazy">
+      <img src="images/compressedWedding1/pic5.jpg" data-full="images/wedding1/pic5.jpg" alt="Nature photo"
+        loading="lazy">
+      <img src="images/compressedWedding1/pic6.jpg" data-full="images/wedding1/pic6.jpg" alt="Family photo"
+        loading="lazy">
     </div>
 
   </section>

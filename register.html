@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register - GDM Photographies</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background: var(--mid);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        /* Navbar with centered text using flex */
+        .navbar {
+            position: fixed;
+            /* same as main site */
+            top: 0;
+            width: 100%;
+            background: var(--dark);
+            display: flex;
+            justify-content: center;
+            /* center text horizontally */
+            align-items: center;
+            /* center text vertically */
+            padding: 10px 20px;
+            /* same padding as main site */
+            box-sizing: border-box;
+            /* include padding in height */
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--white);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            height: 75px;
+            /* match main site navbar height */
+        }
+
+
+        /* Center form vertically */
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+            /* minus navbar height */
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-form input {
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+        }
+
+        .auth-form button {
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            background: var(--white);
+            color: var(--dark);
+            transition: 0.3s;
+        }
+
+        .auth-form button:hover {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        h1 {
+            font-size: 36px;
+            margin: 0;
+        }
+
+        p a {
+            color: var(--white);
+            text-decoration: underline;
+        }
+    </style>\
+</head>
+
+<body>
+    <header class="navbar">
+        GDM Photographies
+    </header>
+
+    <div class="auth-container">
+        <h1 data-i18n="register">Register</h1>
+        <form class="auth-form" action="backend/dbOperations/register.php" method="POST">
+            <input type="hidden" name="lang" id="langInput" value="">
+            <input type="text" name="name" data-i18n-placeholder="formName" required>
+            <input type="email" name="email" data-i18n-placeholder="formEmail" required>
+            <input type="password" name="password" data-i18n-placeholder="password" required>
+            <button type="submit" class="register-btn btn-style" data-i18n="register">Register</button>
+        </form>
+        <div id="message"></div>
+        <p>
+            <span data-i18n="alreadyRegistered"></span>
+            <a href="login.html" data-i18n="login">Login</a>
+        </p>
+    </div>
+
+    <!-- Combine both scripts here -->
+    <script>
+
+        console.log("Script loaded");
+
+
+        let translations = {};
+        let currentLang = localStorage.getItem("selectedLang") || "en";
+
+        async function loadLang(lang) {
+            try {
+                const res = await fetch(`${lang}.json`);
+                translations = await res.json();
+                currentLang = lang;
+                updateText();
+            } catch (err) {
+                console.error(`Error loading language file: ${lang}.json`, err);
+            }
+        }
+
+        function updateText() {
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (translations[key]) el.textContent = translations[key];
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (translations[key]) el.placeholder = translations[key];
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadLang(currentLang);
+            const form = document.querySelector(".auth-form");
+            const messageDiv = document.getElementById("message");
+            const submitBtn = form.querySelector("button");
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                messageDiv.textContent = "";
+
+                document.getElementById("langInput").value = currentLang;
+                const formData = new FormData(form);
+
+                try {
+                    const res = await fetch(form.action, {
+                        method: "POST",
+                        body: formData,
+                        headers: { "Accept": "application/json" }
+                    });
+
+                    const data = await res.json();
+                    const isSuccess = data.success === true || data.success === "true";
+
+                    // Apply EmailJS-like style
+                    messageDiv.textContent = data.msg;
+                    messageDiv.style.color = "white";
+                    messageDiv.style.fontSize = "1.5rem";
+                    messageDiv.style.fontWeight = "600";
+
+                    if (isSuccess) {
+                        submitBtn.disabled = true;
+                        form.querySelectorAll("input").forEach(input => input.disabled = true);
+                        localStorage.setItem("selectedLang", currentLang);
+
+                        setTimeout(() => {
+                            window.location.href = 'login.html';
+                        }, 3000);
+                    } else {
+                        submitBtn.disabled = false;
+                    }
+                } catch (err) {
+                    console.error(err);
+                    const msg = translations["registrationFormError"] || "Error submitting form.";
+
+                    // Apply EmailJS-like style for errors too
+                    messageDiv.textContent = msg;
+                    messageDiv.style.color = "white";
+                    messageDiv.style.fontSize = "1.5rem";
+                    messageDiv.style.fontWeight = "600";
+
+                    submitBtn.disabled = false;
+                }
+            });
+
+        });
+    </script>
+</body>
+
+</html>

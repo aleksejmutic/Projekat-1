@@ -7,7 +7,7 @@ const navLinks = document.querySelectorAll(".nav-links a");
 function throttle(func, limit) {
   let lastFunc;
   let lastRan;
-  return function(...args) {
+  return function (...args) {
     if (!lastRan) {
       func.apply(this, args);
       lastRan = Date.now();
@@ -180,11 +180,18 @@ async function loadLang(lang) {
     console.error(`Error loading language file: ${lang}.json`, err);
   }
 }
-
 function updateText() {
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
-    if (translations[key]) el.textContent = translations[key];
+    if (translations[key]) {
+      let text = translations[key];
+      // replace placeholders like {username}
+      if (text.includes("{username}")) {
+        const usernameEl = document.querySelector("#username") || el;
+        text = text.replace("{username}", usernameEl.dataset.username || "");
+      }
+      el.textContent = text;
+    }
   });
 
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
@@ -198,8 +205,18 @@ function updateText() {
   });
 }
 
-langSwitch.forEach(btn => btn.addEventListener("click", () => loadLang(btn.dataset.lang)));
-loadLang("bs");
+
+langSwitch.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const lang = btn.dataset.lang;
+    localStorage.setItem("selectedLang", lang); // ✅ save language
+    loadLang(lang);
+  });
+});
+
+const savedLang = localStorage.getItem("selectedLang") || "bs"; // fallback to bs
+loadLang(savedLang);
+
 
 // =========================
 // Smooth Scroll for Nav Links
@@ -224,7 +241,7 @@ const workForm = document.getElementById("work-form");
 const formStatus = document.getElementById("form-status");
 let formMessageTimeout;
 
-workForm.addEventListener("submit", function(e) {
+workForm.addEventListener("submit", function (e) {
   e.preventDefault();
 
   // Add a hidden "time" input if it doesn't exist
