@@ -1,7 +1,7 @@
 Array
 (
-    [lang] => en
-    [name] => Aleksej
-    [email] => aleksej@aleksej.com
-    [password] => aleksej
+    [lang] => bs
+    [name] => Nikola
+    [email] => nikola@nikola
+    [password] => nikola
 )
