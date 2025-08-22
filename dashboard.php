@@ -1,5 +1,4 @@
 <?php
-var_dump(file_exists(__DIR__ . '/../DTOs/AppointmentDTO.php'));
 session_start();
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.html");
@@ -15,8 +14,7 @@ $stmt->execute([$_SESSION['user_id']]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
 $username = $user['username'] ?? 'User';
-$userRole = $user['role'] ?? 'user'; // now this works correctly
-
+$userRole = $user['role'] ?? 'user';
 
 $appointmentService = new Appointment($pdo);
 // Fetch appointments based on role
@@ -63,19 +61,14 @@ if ($userRole === 'organizer') {
 
         .navbar form {
             display: flex;
-            /* make the form a flex container */
             align-items: center;
-            /* vertically center the button */
             margin: 0;
-            /* remove default form margin */
             height: 100%;
-            /* match navbar height */
         }
 
         .navbar form button {
             margin: 0;
             vertical-align: middle;
-            /* remove button default margin */
         }
 
         .auth-container {
@@ -110,7 +103,6 @@ if ($userRole === 'organizer') {
             min-width: 200px;
         }
 
-        /* Make all action buttons look like login button */
         .button-group button,
         form button {
             padding: 12px;
@@ -131,17 +123,11 @@ if ($userRole === 'organizer') {
 
         #newAppointmentForm input {
             padding: 14px 16px;
-            /* taller inputs */
             font-size: 16px;
-            /* bigger text */
             border-radius: 8px;
-            /* rounded corners */
             width: 300px;
-            /* wider input fields */
             max-width: 100%;
-            /* responsive on small screens */
             box-sizing: border-box;
-            /* include padding in width */
         }
 
         #newAppointmentForm button {
@@ -183,7 +169,49 @@ if ($userRole === 'organizer') {
             </div>
         <?php endforeach; ?>
     </div>
+
     <script>
+        // Add localization functionality to dashboard
+        let translations = {};
+        let currentLang = localStorage.getItem("selectedLang") || "en";
+
+        async function loadLang(lang) {
+            try {
+                const res = await fetch(`${lang}.json`);
+                translations = await res.json();
+                currentLang = lang;
+                updateText();
+            } catch (err) {
+                console.error(`Error loading language file: ${lang}.json`, err);
+            }
+        }
+
+        function updateText() {
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (translations[key]) {
+                    let text = translations[key];
+                    // Handle username replacement
+                    if (text.includes("{username}")) {
+                        const usernameEl = document.querySelector("#username");
+                        const username = usernameEl ? usernameEl.dataset.username : "";
+                        text = text.replace("{username}", username);
+                    }
+                    el.textContent = text;
+                }
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (translations[key]) el.placeholder = translations[key];
+            });
+        }
+
+        // Initialize localization on page load
+        document.addEventListener("DOMContentLoaded", () => {
+            loadLang(currentLang);
+        });
+
         function showNewAppointmentForm() {
             document.getElementById('newAppointmentForm').style.display = 'flex';
         }
@@ -192,7 +220,10 @@ if ($userRole === 'organizer') {
             const title = document.getElementById('appointmentTitle').value;
             const date = document.getElementById('appointmentDate').value;
 
-            if (!title || !date) return alert("Please fill all fields");
+            if (!title || !date) {
+                const alertMsg = translations["fillAllFields"] || "Please fill all fields";
+                return alert(alertMsg);
+            }
 
             const formData = new FormData();
             formData.append('title', title);
@@ -207,11 +238,11 @@ if ($userRole === 'organizer') {
             if (data.success) {
                 location.reload();
             } else {
-                alert(data.msg || "Error adding appointment");
+                const errorMsg = translations["appointmentError"] || data.msg || "Error adding appointment";
+                alert(errorMsg);
             }
         }
     </script>
-    <script src="app.js" defer></script>
 </body>
 
 </html>
